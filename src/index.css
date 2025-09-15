@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans;
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+    min-height: 100vh;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .glass-effect {
+    @apply bg-white/5 backdrop-blur-sm border border-white/10;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
+  }
+  
+  .neumorphic {
+    @apply shadow-neumorphic;
+  }
+  
+  .neumorphic-inset {
+    @apply shadow-neumorphic-inset;
+  }
+  
+  .glow-effect {
+    @apply shadow-glow;
+  }
+  
+  .glow-effect-orange {
+    @apply shadow-glow-orange;
+  }
+  
+  .message-bubble-user {
+    @apply bg-gradient-to-r from-primary/20 to-primary/10 border border-primary/30;
+  }
+  
+  .message-bubble-ai {
+    @apply bg-gradient-to-r from-secondary/20 to-secondary/10 border border-secondary/30;
+  }
+  
+  .sidebar-item {
+    @apply flex items-center justify-center w-12 h-12 rounded-xl transition-all duration-300 hover:bg-accent/50 hover:shadow-glow;
+  }
+  
+  .sidebar-item.active {
+    @apply bg-primary/20 shadow-glow border border-primary/30;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-3 bg-input border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all duration-300;
+  }
+  
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-to-r from-primary to-primary/80 text-primary-foreground rounded-xl font-medium transition-all duration-300 hover:shadow-glow hover:scale-105 active:scale-95;
+  }
+  
+  .btn-secondary {
+    @apply px-6 py-3 bg-gradient-to-r from-secondary to-secondary/80 text-secondary-foreground rounded-xl font-medium transition-all duration-300 hover:shadow-glow-orange hover:scale-105 active:scale-95;
+  }
+  
+  .card {
+    @apply bg-accent/50 border border-border rounded-xl p-6 shadow-neumorphic;
+  }
+  
+  .plan-card {
+    @apply card hover:shadow-glow transition-all duration-300 cursor-pointer;
+  }
+  
+  .plan-card.featured {
+    @apply border-primary/50 shadow-glow;
+  }
+}
+
